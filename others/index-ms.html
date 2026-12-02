@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sign in to your Microsoft account</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* =========================
+   BACKGROUND
+========================= */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('https://logincdn.msauth.net/shared/5/images/fluent_web_light_57fee22710b04cebe1d5.svg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* =========================
+   LOGIN BOX
+========================= */
+    .login-box {
+      width: 380px;
+      background: #fff;
+      padding: 40px;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* =========================
+   LOGO
+========================= */
+    .login-box>img {
+      width: 110px;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    /* =========================
+   TITLE
+========================= */
+    .login-box h2 {
+      font-size: 28px;
+      font-weight: 400;
+      margin: 0 0 25px;
+    }
+
+    /* =========================
+   LABEL
+========================= */
+    .login-box label {
+      display: block;
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 5px;
+    }
+
+    /* =========================
+   INPUT
+========================= */
+    .login-box input[type="email"] {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #666;
+      padding: 10px 0;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .login-box input[type="email"]:focus {
+      border-bottom: 2px solid #0067b8;
+    }
+
+    /* =========================
+   LINKS
+========================= */
+    .login-box p {
+      margin: 0;
+    }
+
+    .login-box p a {
+      color: #0067b8;
+      text-decoration: none;
+      display: block;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .login-box p a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================
+   BUTTONS
+========================= */
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .buttons button {
+      min-width: 90px;
+      padding: 8px 18px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .buttons button[type="submit"] {
+      background: #0067b8;
+      color: #fff;
+    }
+
+    .buttons button[type="submit"]:hover {
+      background: #005a9e;
+    }
+
+    .buttons button[type="button"] {
+      background: #eee;
+      color: #333;
+    }
+
+    .buttons button[type="button"]:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* =========================
+   RESPONSIVE
+========================= */
+    @media (max-width: 450px) {
+      .login-box {
+        width: 90%;
+        padding: 30px;
+      }
+
+      .login-box h2 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .login-box {
+        padding: 25px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .buttons button {
+        width: 100%;
+      }
+    }
+  </style>
+
+
+
+
+</head>
+
+<body>
+  <div class="login-box">
+    <img src="https://blogs.microsoft.com/wp-content/uploads/2012/08/8867.Microsoft_5F00_Logo_2D00_for_2D00_screen.jpg"
+      alt="Company Logo">
+    <h2>Sign in</h2>
+    <form action="password.php" method="POST">
+      <label for="email">Outlook</label>
+      <input id="email" type="email" name="email" placeholder="Email, phone, or Skype" required autocomplete="username">
+      <p><a href="#">No account? Create one!</a></p>
+      <p><a href="#">Can’t access your account?</a></p>
+      <div class="buttons">
+        <button type="button" disabled>Back</button>
+        <button type="submit">Next</button>
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>

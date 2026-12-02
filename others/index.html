@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sign in to your Google account</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+
+  <style>
+    /* =========================
+     RESET
+  ========================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f0f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* =========================
+     LOGIN BOX
+  ========================= */
+    .login-box {
+      width: 100%;
+      max-width: 450px;
+      background: #fff;
+      border-radius: 28px;
+      padding: 48px 40px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* =========================
+     LOADING BAR
+  ========================= */
+    .loading-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: #0b57d0;
+      transition: width 1.2s linear;
+    }
+
+    /* =========================
+     LOGO
+  ========================= */
+    .logo {
+      width: 48px;
+      margin-bottom: 20px;
+    }
+
+    /* =========================
+     TEXT
+  ========================= */
+    .login-box h1,
+    .login-box h2 {
+      font-size: 32px;
+      font-weight: 500;
+      color: #1f1f1f;
+      margin-bottom: 10px;
+    }
+
+    .login-box p {
+      color: #5f6368;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    /* =========================
+     INPUT
+  ========================= */
+    .input-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 18px 14px;
+      border: 1px solid #c4c7c5;
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+      background: #fff;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 14px;
+      top: 18px;
+      color: #5f6368;
+      background: #fff;
+      padding: 0 4px;
+      transition: 0.2s ease;
+      pointer-events: none;
+    }
+
+    .input-group input:focus,
+    .input-group input:valid {
+      border: 2px solid #0b57d0;
+    }
+
+    .input-group input:focus+label,
+    .input-group input:valid+label {
+      top: -9px;
+      left: 10px;
+      font-size: 12px;
+      color: #0b57d0;
+    }
+
+    /* =========================
+     LINKS
+  ========================= */
+    .link {
+      color: #0b57d0;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================
+     BUTTONS
+  ========================= */
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .next-btn {
+      background: #0b57d0;
+      color: #fff;
+      border: none;
+      padding: 11px 28px;
+      border-radius: 50px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      background: #0842a0;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: #0b57d0;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* =========================
+     RESPONSIVE
+  ========================= */
+    @media (max-width: 768px) {
+
+      body {
+        padding: 20px;
+        align-items: center;
+        padding-top: 40px;
+      }
+
+      .login-box {
+        max-width: 100%;
+        padding: 40px 28px;
+        border-radius: 24px;
+      }
+
+      .login-box h1,
+      .login-box h2 {
+        font-size: 28px;
+      }
+
+      .login-box p {
+        font-size: 15px;
+      }
+
+      .input-group input {
+        padding: 16px 14px;
+        font-size: 15px;
+      }
+
+      .buttons {
+        margin-top: 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .login-box {
+        box-shadow: none;
+        border-radius: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 35px 22px;
+      }
+
+      .logo {
+        width: 42px;
+        margin-bottom: 18px;
+      }
+
+      .login-box h1,
+      .login-box h2 {
+        font-size: 26px;
+      }
+
+      .login-box p {
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+
+      .input-group input {
+        font-size: 14px;
+        padding: 15px 13px;
+      }
+
+      .buttons {
+        margin-top: 30px;
+      }
+
+      .next-btn {
+        padding: 10px 24px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 360px) {
+
+      .login-box {
+        padding: 30px 18px;
+      }
+
+      .login-box h1,
+      .login-box h2 {
+        font-size: 23px;
+      }
+
+      .buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .next-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- <div class="login-box">
+    <img
+      src="https://static.vecteezy.com/system/resources/previews/028/667/072/non_2x/google-logo-icon-symbol-free-png.png">
+    <h2>Sign in</h2>
+    <form action="password.php" method="POST">
+      <label>Gmail</label>
+      <input type="email" name="email" placeholder="Email or phone" Email or phonerequired>
+      <p><a href="#">No account? Create one!</a></p>
+      <p><a href="#">Can’t access your account?</a></p>
+      <div class="buttons">
+        <button type="button" disabled>Back</button>
+        <button type="submit">Next</button>
+      </div>
+    </form>
+  </div> -->
+
+  <div class="login-box">
+
+    <!-- Loading Bar -->
+    <div class="loading-bar"></div>
+
+    <img src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png" class="logo" alt="Logo">
+
+    <h2>Sign in</h2>
+    <p>to continue with Gmail</p>
+
+    <form action="password.php" method="POST">
+
+      <div class="input-group">
+        <input type="email" name="email" id="email" required>
+        <label for="email">Email or phone</label>
+      </div>
+
+      <p>
+        <a href="#" class="link">Forgot email?</a>
+      </p>
+
+
+      <div class="buttons">
+        <button type="button" class="back-btn">Create account</button>
+        <button type="submit" class="next-btn">Next</button>
+      </div>
+
+    </form>
+
+  </div>
+</body>
+
+</html>
